@@ -100,7 +100,7 @@ class Fuel_Range_Management
         calculated_fuel = (takeoff_climb_fuel + cruise_fuel + descent_landing_fuel) * load_weight_mod;
     }
 
-    public void Output_Result(int flight_num)
+    public bool Output_Result(int flight_num)
     {
         double fuel_diff;
 
@@ -108,11 +108,13 @@ class Fuel_Range_Management
         {
             fuel_diff = Math.Round(planned_fuel - calculated_fuel, 2);
             Console.WriteLine("[Flight " + flight_num + "] Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.");
+            return true;
         }
         else
         {
             fuel_diff = Math.Round(calculated_fuel - planned_fuel, 2);
             Console.WriteLine("[Flight " + flight_num + "] Calculated fuel exceeds planned fuel by " + fuel_diff + " litres.");
+            return false;
         }
     }
 }
@@ -133,11 +135,16 @@ class Program
             if (error == "")
             {
                 new_flight.Calulate_Fuel();
-                new_flight.Output_Result(flight_num);
+
+                if (!new_flight.Output_Result(flight_num))
+                {
+                   break; 
+                }
             }
             else
             {
                 Console.WriteLine(error);
+                break;
             }
         }
         
