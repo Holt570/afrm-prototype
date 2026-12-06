@@ -126,10 +126,10 @@ class Fuel_Range_Management
 
 class Program
 {
-    static void Main()
+    static void Main(string input_file)
     {
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_1.csv"); // path to flight data file
+        string error = new_flight.Read_Input_File(input_file); // path to flight data file
 
         if (error == "")
         {
