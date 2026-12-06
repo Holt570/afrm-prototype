@@ -19,8 +19,11 @@ class Fuel_Range_Management
         string error_message = "";
         using var reader = CsvReader.FromFile(file_path);
 
-        reader.Read();
-
+        for (int x = 1; x <= flight_num; x++)
+        {
+            reader.Read();
+        }
+        
         try //check for invalid input types
         {
             aircraft_type = reader.GetString("aircraft_type");
