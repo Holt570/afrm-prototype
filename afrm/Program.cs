@@ -129,17 +129,5 @@ class Program
 {
     static void Main()
     {
-        Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_1.csv"); // path to flight data file
-
-        if (error == "")
-        {
-            new_flight.Calulate_Fuel();
-            new_flight.Output_Result();
-        }
-        else
-        {
-            Console.WriteLine(error);
-        }
     }
 } 
