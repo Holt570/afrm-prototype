@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using CsvHelper;
 
@@ -13,23 +14,26 @@ class Fuel_Range_Management
     // initialise calculated fuel 
     double calculated_fuel = 0.0;
 
-    public string Read_Input_File(string file_path)
+    public string Read_Input_File(string file_path, int flight_num)
     {
         string error_message = "";
         using var reader = CsvReader.FromFile(file_path);
 
-        reader.Read();
-
+        for (int x = 1; x <= flight_num; x++)
+        {
+            reader.Read();
+        }
+        
         try //check for invalid input types
         {
             aircraft_type = reader.GetString("aircraft_type");
-            planned_fuel = Convert.ToDouble(reader.GetString("planned_fuel"));
+            planned_fuel += Convert.ToDouble(reader.GetString("planned_fuel"));
             flight_distance = Convert.ToDouble(reader.GetString("flight_distance"));
             load_weight = Convert.ToInt32(reader.GetString("load_weight"));
         } 
         catch
         {
-            error_message = "ERROR: Invalid Input";
+            error_message = "[Flight " + flight_num + "] ERROR: Invalid Input";
             return error_message;
         }
 
@@ -37,16 +41,16 @@ class Fuel_Range_Management
         {
             if (planned_fuel > 26000.0)
             {
-                error_message += "ERROR: Planned fuel quantity exceeds aircraft maximum\n";
+                error_message += "[Flight " + flight_num + "] ERROR: Planned fuel quantity exceeds aircraft maximum\n";
             } 
             else if (load_weight > 19410)
             {
-                error_message += "ERROR: Planned load weight exceeds aircraft maximum\n";
+                error_message += "[Flight " + flight_num + "] ERROR: Planned load weight exceeds aircraft maximum\n";
             }
         }
         else
         {
-            error_message = "ERROR: Aircraft type not recognised";
+            error_message = "[Flight " + flight_num + "] ERROR: Aircraft type not recognised";
         }
 
         return error_message;
@@ -99,23 +103,22 @@ class Fuel_Range_Management
         calculated_fuel = (takeoff_climb_fuel + cruise_fuel + descent_landing_fuel) * load_weight_mod;
     }
 
-    public void Output_Result()
+    public bool Output_Result(int flight_num)
     {
         double fuel_diff;
 
-        if (planned_fuel > calculated_fuel)
+        if (planned_fuel >= calculated_fuel)
         {
             fuel_diff = Math.Round(planned_fuel - calculated_fuel, 2);
-            Console.WriteLine("Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.");
-        }
-        else if (calculated_fuel > planned_fuel)
-        {
-            fuel_diff = Math.Round(calculated_fuel - planned_fuel, 2);
-            Console.WriteLine("Calculated fuel exceeds planned fuel by " + fuel_diff + " litres.");
+            Console.WriteLine("[Flight " + flight_num + "] Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.");
+            planned_fuel = fuel_diff;
+            return true;
         }
         else
         {
-            Console.WriteLine("Planned fuel and calculated fuel are equal.");
+            fuel_diff = Math.Round(calculated_fuel - planned_fuel, 2);
+            Console.WriteLine("[Flight " + flight_num + "] Calculated fuel exceeds planned fuel by " + fuel_diff + " litres.");
+            return false;
         }
     }
 }
@@ -124,17 +127,30 @@ class Program
 {
     static void Main()
     {
-        Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_1.csv"); // path to flight data file
+        int total_flights = 2;
+        string filepath = "C:/repos/afrm-prototype/afrm/input_data/flight_data_10.csv";
 
-        if (error == "")
+        Fuel_Range_Management new_flight = new Fuel_Range_Management();
+
+        for (int flight_num = 1; flight_num <= total_flights; flight_num++)
         {
-            new_flight.Calulate_Fuel();
-            new_flight.Output_Result();
+            string error = new_flight.Read_Input_File(filepath, flight_num); // path to flight data file
+
+            if (error == "")
+            {
+                new_flight.Calulate_Fuel();
+
+                if (!new_flight.Output_Result(flight_num))
+                {
+                   break; 
+                }
+            }
+            else
+            {
+                Console.WriteLine(error);
+                break;
+            }
         }
-        else
-        {
-            Console.WriteLine(error);
-        }
+        
     }
 } 
