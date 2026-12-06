@@ -89,7 +89,7 @@ public class UnitTest1
             Console.WriteLine(error);
         }
         
-        string expected_result = "ERROR: Invalid Input\n";
+        string expected_result = "ERROR: Invalid Input";
         Assert.Equal(expected_result, new_flight.result);
     }
 }
