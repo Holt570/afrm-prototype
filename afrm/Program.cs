@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using CsvHelper;
 
@@ -29,7 +30,7 @@ class Fuel_Range_Management
         } 
         catch
         {
-            error_message = "ERROR: Invalid Input";
+            error_message = "[Flight " + flight_num + "] ERROR: Invalid Input";
             return error_message;
         }
 
@@ -37,16 +38,16 @@ class Fuel_Range_Management
         {
             if (planned_fuel > 26000.0)
             {
-                error_message += "ERROR: Planned fuel quantity exceeds aircraft maximum\n";
+                error_message += "[Flight " + flight_num + "] ERROR: Planned fuel quantity exceeds aircraft maximum\n";
             } 
             else if (load_weight > 19410)
             {
-                error_message += "ERROR: Planned load weight exceeds aircraft maximum\n";
+                error_message += "[Flight " + flight_num + "] ERROR: Planned load weight exceeds aircraft maximum\n";
             }
         }
         else
         {
-            error_message = "ERROR: Aircraft type not recognised";
+            error_message = "[Flight " + flight_num + "] ERROR: Aircraft type not recognised";
         }
 
         return error_message;
