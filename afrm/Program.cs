@@ -13,7 +13,7 @@ class Fuel_Range_Management
     // initialise calculated fuel 
     double calculated_fuel = 0.0;
 
-    public string Read_Input_File(string file_path)
+    public string Read_Input_File(string file_path, int flight_num)
     {
         string error_message = "";
         using var reader = CsvReader.FromFile(file_path);
@@ -120,17 +120,25 @@ class Program
 {
     static void Main()
     {
-        Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_1.csv"); // path to flight data file
+        int total_flights = 1;
+        string filepath = "C:/repos/afrm-prototype/afrm/input_data/flight_data_1.csv";
 
-        if (error == "")
+        Fuel_Range_Management new_flight = new Fuel_Range_Management();
+
+        for (int flight_num = 1; flight_num <= total_flights; flight_num++)
         {
-            new_flight.Calulate_Fuel();
-            new_flight.Output_Result();
+            string error = new_flight.Read_Input_File(filepath, flight_num); // path to flight data file
+
+            if (error == "")
+            {
+                new_flight.Calulate_Fuel();
+                new_flight.Output_Result();
+            }
+            else
+            {
+                Console.WriteLine(error);
+            }
         }
-        else
-        {
-            Console.WriteLine(error);
-        }
+        
     }
 } 
