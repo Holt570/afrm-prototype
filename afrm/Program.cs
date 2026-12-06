@@ -127,8 +127,8 @@ class Program
 {
     static void Main()
     {
-        int total_flights = 1;
-        string filepath = "C:/repos/afrm-prototype/afrm/input_data/flight_data_1.csv";
+        int total_flights = 2;
+        string filepath = "C:/repos/afrm-prototype/afrm/input_data/flight_data_10.csv";
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
 
