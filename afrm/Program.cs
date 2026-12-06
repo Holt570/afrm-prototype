@@ -1,8 +1,9 @@
 ﻿using System.Globalization;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 using CsvHelper;
 
-class Fuel_Range_Management
+public class Fuel_Range_Management
 {
     // initialise input values
     string aircraft_type = "";
@@ -126,10 +127,10 @@ class Fuel_Range_Management
 
 class Program
 {
-    public static void Main(string input_file)
+    static void Main()
     {
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File(input_file); // path to flight data file
+        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_1.csv"); // path to flight data file
 
         if (error == "")
         {
