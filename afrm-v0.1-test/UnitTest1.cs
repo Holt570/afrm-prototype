@@ -67,7 +67,7 @@ public class UnitTest1
             Console.WriteLine(error);
         }
         
-        string expected_result = "ERROR: Planned fuel quantity exceeds aircraft maximum";
+        string expected_result = "ERROR: Planned fuel quantity exceeds aircraft maximum\n";
         Assert.Equal(expected_result, new_flight.result);
     }
 
@@ -89,7 +89,7 @@ public class UnitTest1
             Console.WriteLine(error);
         }
         
-        string expected_result = "ERROR: Invalid Input";
+        string expected_result = "ERROR: Invalid Input\n";
         Assert.Equal(expected_result, new_flight.result);
     }
 }
