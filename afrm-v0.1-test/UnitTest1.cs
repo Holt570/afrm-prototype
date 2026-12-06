@@ -96,7 +96,7 @@ public class UnitTest1
     [Fact]
     public void Test5()
     {
-        //Tests requirement AFRM-004, invalid input type
+        //Tests requirement AFRM-005, planned load exceeds maximum
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
         string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_5.csv"); // path to flight data file
@@ -118,7 +118,7 @@ public class UnitTest1
     [Fact]
     public void Test6()
     {
-        //Tests requirement AFRM-004, invalid input type
+        //Tests requirement AFRM-004, invalid aircraft type
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
         string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_6.csv"); // path to flight data file
@@ -140,7 +140,7 @@ public class UnitTest1
     [Fact]
     public void Test7()
     {
-        //Tests requirement AFRM-004, invalid input type
+        //Tests requirements AFRM-001, AFRM-002 and AFRM-003, cruise altitude of 36000 feet
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
         string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_7.csv"); // path to flight data file
