@@ -8,6 +8,19 @@
           "build/netstandard2.0/coverlet.collector.targets": {}
         }
       },
+      "CsvHelper/34.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/CsvHelper.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/CsvHelper.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Microsoft.CodeCoverage/17.14.1": {
         "type": "package",
         "compile": {
@@ -393,6 +406,19 @@
         "build": {
           "build/net8.0/xunit.runner.visualstudio.props": {}
         }
+      },
+      "afrm/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "CsvHelper": "34.0.0"
+        },
+        "compile": {
+          "bin/placeholder/afrm.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/afrm.dll": {}
+        }
       }
     }
   },
@@ -465,6 +491,29 @@
         "coverlet-icon.png",
         "coverlet.collector.6.0.4.nupkg.sha512",
         "coverlet.collector.nuspec"
+      ]
+    },
+    "CsvHelper/34.0.0": {
+      "sha512": "yiFG6lPSgNFhraURmM/e4ROhbnNzMOZI1HxMvjNzn5lkc9dx3aN/sm/N4UM+rV6CPpZBQfrJfwEKUxkndeRKUQ==",
+      "type": "package",
+      "path": "csvhelper/34.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "analyzers/dotnet/cs/CsvHelper.Generators.dll",
+        "csvhelper.34.0.0.nupkg.sha512",
+        "csvhelper.nuspec",
+        "lib/net10.0/CsvHelper.dll",
+        "lib/net10.0/CsvHelper.xml",
+        "lib/net47/CsvHelper.dll",
+        "lib/net47/CsvHelper.xml",
+        "lib/net8.0/CsvHelper.dll",
+        "lib/net8.0/CsvHelper.xml",
+        "lib/netstandard2.0/CsvHelper.dll",
+        "lib/netstandard2.0/CsvHelper.xml",
+        "lib/netstandard2.1/CsvHelper.dll",
+        "lib/netstandard2.1/CsvHelper.xml"
       ]
     },
     "Microsoft.CodeCoverage/17.14.1": {
@@ -903,11 +952,17 @@
         "xunit.runner.visualstudio.3.1.4.nupkg.sha512",
         "xunit.runner.visualstudio.nuspec"
       ]
+    },
+    "afrm/1.0.0": {
+      "type": "project",
+      "path": "../afrm/afrm.csproj",
+      "msbuildProject": "../afrm/afrm.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
       "Microsoft.NET.Test.Sdk >= 17.14.1",
+      "afrm >= 1.0.0",
       "coverlet.collector >= 6.0.4",
       "xunit >= 2.9.3",
       "xunit.runner.visualstudio >= 3.1.4"
@@ -938,7 +993,11 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\repos\\afrm-prototype\\afrm\\afrm.csproj": {
+              "projectPath": "C:\\repos\\afrm-prototype\\afrm\\afrm.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

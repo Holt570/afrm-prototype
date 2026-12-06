@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("afrm-v0.2-test")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bd98c88c857ff24eef9580f39efeb2a9b8bcdf26")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a29096435547f35bc63be6eec40a19a6d0b66ebd")]
 [assembly: System.Reflection.AssemblyProductAttribute("afrm-v0.2-test")]
 [assembly: System.Reflection.AssemblyTitleAttribute("afrm-v0.2-test")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

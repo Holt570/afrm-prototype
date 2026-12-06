@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "VEIFY1Si7K8=",
+  "dgSpecHash": "4weC3fM2i/I=",
   "success": true,
   "projectFilePath": "C:\\repos\\afrm-prototype\\afrm-v0.2-test\\afrm-v0.2-test.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\samho\\.nuget\\packages\\coverlet.collector\\6.0.4\\coverlet.collector.6.0.4.nupkg.sha512",
+    "C:\\Users\\samho\\.nuget\\packages\\csvhelper\\34.0.0\\csvhelper.34.0.0.nupkg.sha512",
     "C:\\Users\\samho\\.nuget\\packages\\microsoft.codecoverage\\17.14.1\\microsoft.codecoverage.17.14.1.nupkg.sha512",
     "C:\\Users\\samho\\.nuget\\packages\\microsoft.net.test.sdk\\17.14.1\\microsoft.net.test.sdk.17.14.1.nupkg.sha512",
     "C:\\Users\\samho\\.nuget\\packages\\microsoft.testplatform.objectmodel\\17.14.1\\microsoft.testplatform.objectmodel.17.14.1.nupkg.sha512",
