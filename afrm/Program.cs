@@ -24,7 +24,7 @@ class Fuel_Range_Management
         try //check for invalid input types
         {
             aircraft_type = reader.GetString("aircraft_type");
-            planned_fuel = Convert.ToDouble(reader.GetString("planned_fuel"));
+            planned_fuel += Convert.ToDouble(reader.GetString("planned_fuel"));
             flight_distance = Convert.ToDouble(reader.GetString("flight_distance"));
             load_weight = Convert.ToInt32(reader.GetString("load_weight"));
         } 
@@ -108,6 +108,7 @@ class Fuel_Range_Management
         {
             fuel_diff = Math.Round(planned_fuel - calculated_fuel, 2);
             Console.WriteLine("[Flight " + flight_num + "] Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.");
+            planned_fuel = fuel_diff;
             return true;
         }
         else
