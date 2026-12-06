@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "afrm", "afrm\afrm.csproj", "{DCD0A96F-4514-40A9-B7AB-A63D8CBD84B3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "afrm-v0.2-test", "afrm-v0.2-test\afrm-v0.2-test.csproj", "{FDF103C8-BDC7-407D-B762-8F36E0186FAD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{DCD0A96F-4514-40A9-B7AB-A63D8CBD84B3}.Release|x64.Build.0 = Release|Any CPU
 		{DCD0A96F-4514-40A9-B7AB-A63D8CBD84B3}.Release|x86.ActiveCfg = Release|Any CPU
 		{DCD0A96F-4514-40A9-B7AB-A63D8CBD84B3}.Release|x86.Build.0 = Release|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Debug|x64.Build.0 = Debug|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Debug|x86.Build.0 = Debug|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Release|x64.ActiveCfg = Release|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Release|x64.Build.0 = Release|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Release|x86.ActiveCfg = Release|Any CPU
+		{FDF103C8-BDC7-407D-B762-8F36E0186FAD}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
