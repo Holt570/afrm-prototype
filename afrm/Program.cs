@@ -34,6 +34,7 @@ public class Fuel_Range_Management
         catch
         {
             error_message = "ERROR: Invalid Input";
+            result = error_message;
             return error_message;
         }
 
