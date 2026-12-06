@@ -103,19 +103,15 @@ class Fuel_Range_Management
     {
         double fuel_diff;
 
-        if (planned_fuel > calculated_fuel)
+        if (planned_fuel >= calculated_fuel)
         {
             fuel_diff = Math.Round(planned_fuel - calculated_fuel, 2);
             Console.WriteLine("Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.");
         }
-        else if (calculated_fuel > planned_fuel)
+        else
         {
             fuel_diff = Math.Round(calculated_fuel - planned_fuel, 2);
             Console.WriteLine("Calculated fuel exceeds planned fuel by " + fuel_diff + " litres.");
-        }
-        else
-        {
-            Console.WriteLine("Planned fuel and calculated fuel are equal.");
         }
     }
 }
