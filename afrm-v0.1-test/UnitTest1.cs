@@ -11,7 +11,7 @@ public class UnitTest1
         //Tests requirements AFRM-001, AFRM-002 and AFRM-003, calculated fuel greater than planned fuel
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_1.csv"); // path to flight data file
+        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_1.csv"); // path to flight data file
 
         if (error == "")
         {
@@ -33,7 +33,7 @@ public class UnitTest1
         //Tests requirements AFRM-001, AFRM-002 and AFRM-003, planned fuel greater than calculated fuel
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_2.csv"); // path to flight data file
+        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_2.csv"); // path to flight data file
 
         if (error == "")
         {
@@ -55,7 +55,7 @@ public class UnitTest1
         //Tests requirement AFRM-005, planned fuel exceeds maximum
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_3.csv"); // path to flight data file
+        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_3.csv"); // path to flight data file
 
         if (error == "")
         {
@@ -77,7 +77,7 @@ public class UnitTest1
         //Tests requirement AFRM-004, invalid input type
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_4.csv"); // path to flight data file
+        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_4.csv"); // path to flight data file
 
         if (error == "")
         {
@@ -99,7 +99,7 @@ public class UnitTest1
         //Tests requirement AFRM-004, invalid input type
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_5.csv"); // path to flight data file
+        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_5.csv"); // path to flight data file
 
         if (error == "")
         {
@@ -121,7 +121,7 @@ public class UnitTest1
         //Tests requirement AFRM-004, invalid input type
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_6.csv"); // path to flight data file
+        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_6.csv"); // path to flight data file
 
         if (error == "")
         {
@@ -143,7 +143,7 @@ public class UnitTest1
         //Tests requirement AFRM-004, invalid input type
 
         Fuel_Range_Management new_flight = new Fuel_Range_Management();
-        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm/input_data/flight_data_7.csv"); // path to flight data file
+        string error = new_flight.Read_Input_File("C:/repos/afrm-prototype/afrm-v0.1-test/input_data/flight_data_7.csv"); // path to flight data file
 
         if (error == "")
         {
