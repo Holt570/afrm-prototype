@@ -13,6 +13,9 @@ class Fuel_Range_Management
     // initialise calculated fuel 
     double calculated_fuel = 0.0;
 
+    // store output for testing purposes
+    public string result = "";
+
     public string Read_Input_File(string file_path)
     {
         string error_message = "";
@@ -49,6 +52,7 @@ class Fuel_Range_Management
             error_message = "ERROR: Aircraft type not recognised";
         }
 
+        result = error_message;
         return error_message;
     }
 
@@ -106,16 +110,16 @@ class Fuel_Range_Management
         if (planned_fuel > calculated_fuel)
         {
             fuel_diff = Math.Round(planned_fuel - calculated_fuel, 2);
-            Console.WriteLine("Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.");
+            result = "Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.";
         }
         else if (calculated_fuel > planned_fuel)
         {
             fuel_diff = Math.Round(calculated_fuel - planned_fuel, 2);
-            Console.WriteLine("Calculated fuel exceeds planned fuel by " + fuel_diff + " litres.");
+            result = "Calculated fuel exceeds planned fuel by " + fuel_diff + " litres.";
         }
         else
         {
-            Console.WriteLine("Planned fuel and calculated fuel are equal.");
+            result = "Planned fuel and calculated fuel are equal.";
         }
     }
 }
