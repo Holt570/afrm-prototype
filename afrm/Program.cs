@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using CsvHelper;
 
-class Fuel_Range_Management
+public class Fuel_Range_Management
 {
     // initialise input values
     string aircraft_type = "";
@@ -13,6 +13,9 @@ class Fuel_Range_Management
 
     // initialise calculated fuel 
     double calculated_fuel = 0.0;
+
+    // store output for testing purposes
+    public string result = "";
 
     public string Read_Input_File(string file_path, int flight_num)
     {
@@ -34,6 +37,7 @@ class Fuel_Range_Management
         catch
         {
             error_message = "[Flight " + flight_num + "] ERROR: Invalid Input";
+            result = error_message;
             return error_message;
         }
 
@@ -53,6 +57,7 @@ class Fuel_Range_Management
             error_message = "[Flight " + flight_num + "] ERROR: Aircraft type not recognised";
         }
 
+        result = error_message;
         return error_message;
     }
 
@@ -110,14 +115,14 @@ class Fuel_Range_Management
         if (planned_fuel >= calculated_fuel)
         {
             fuel_diff = Math.Round(planned_fuel - calculated_fuel, 2);
-            Console.WriteLine("[Flight " + flight_num + "] Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.");
+            result = "[Flight " + flight_num + "] Planned fuel exceeds calculated fuel by " + fuel_diff + " litres.";
             planned_fuel = fuel_diff;
             return true;
         }
         else
         {
             fuel_diff = Math.Round(calculated_fuel - planned_fuel, 2);
-            Console.WriteLine("[Flight " + flight_num + "] Calculated fuel exceeds planned fuel by " + fuel_diff + " litres.");
+            result = "[Flight " + flight_num + "] Calculated fuel exceeds planned fuel by " + fuel_diff + " litres.";
             return false;
         }
     }
